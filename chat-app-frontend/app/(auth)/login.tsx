@@ -16,23 +16,27 @@ import Input from "@/components/Input";
 import * as Icon from "phosphor-react-native";
 import { useRouter } from "expo-router";
 import Button from "@/components/Button";
+import { useAuth } from "@/context/auth-context";
 
 const LoginPage = () => {
-  const nameRef = useRef("");
+  const { signIn } = useAuth();
+  const emailRef = useRef("");
   const passwordRef = useRef("");
   const [isloading, setIsLoading] = useState(false);
   const router = useRouter();
 
   const handleSubmit = async () => {
-    if (!nameRef.current || !passwordRef.current) {
+    if (!emailRef.current || !passwordRef.current) {
       Alert.alert("invalid login Attempt", "Please provide valid credentials");
     }
     setIsLoading(true);
     try {
+      await signIn(emailRef.current, passwordRef.current);
     } catch (error) {
       console.log(error);
+    } finally {
+      setIsLoading(false);
     }
-    setIsLoading(false);
   };
 
   return (
@@ -64,9 +68,9 @@ const LoginPage = () => {
               </View>
 
               <Input
-                placeholder="Enter your name"
-                onChangeText={(value: string) => (nameRef.current = value)}
-                icon={<Icon.UserIcon size={24} color={colors.neutral600} />}
+                placeholder="Enter your email"
+                onChangeText={(value: string) => (emailRef.current = value)}
+                icon={<Icon.AtIcon size={24} color={colors.neutral600} />}
               />
 
               <Input

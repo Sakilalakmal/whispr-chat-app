@@ -16,8 +16,10 @@ import Input from "@/components/Input";
 import * as Icon from "phosphor-react-native";
 import { useRouter } from "expo-router";
 import Button from "@/components/Button";
+import { useAuth } from "@/context/auth-context";
 
 const RegisterPage = () => {
+  const { signUp } = useAuth();
   const nameRef = useRef("");
   const emailRef = useRef("");
   const passwordRef = useRef("");
@@ -28,12 +30,15 @@ const RegisterPage = () => {
     if (!nameRef.current || !emailRef.current || !passwordRef.current) {
       Alert.alert("Missing Information", "Please fill all the fields");
     }
-    setIsLoading(true);
+
     try {
+      setIsLoading(true);
+      await signUp(emailRef.current, passwordRef.current, nameRef.current, "");
     } catch (error) {
       console.log(error);
+    } finally {
+      setIsLoading(false);
     }
-    setIsLoading(false);
   };
 
   return (

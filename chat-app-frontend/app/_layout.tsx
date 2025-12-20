@@ -1,9 +1,17 @@
-import { View, Text } from "react-native";
 import React from "react";
 import { Stack } from "expo-router";
+import { AuthProvider } from "@/context/auth-context";
 
-const _layout = () => {
+const Stacklayout = () => {
   return <Stack screenOptions={{ headerShown: false }} />;
 };
 
-export default _layout;
+const RootLayout = () => {
+  return (
+    <AuthProvider>
+      <Stacklayout />
+    </AuthProvider>
+  );
+};
+
+export default RootLayout;
