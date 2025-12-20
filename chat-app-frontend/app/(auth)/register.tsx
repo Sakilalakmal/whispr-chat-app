@@ -1,16 +1,41 @@
 import {
+  Alert,
   KeyboardAvoidingView,
   Platform,
+  Pressable,
   ScrollView,
   StyleSheet,
   View,
 } from "react-native";
-import React from "react";
+import React, { useRef, useState } from "react";
 import ScreenWrapper from "@/components/ScreenWrapper";
 import { colors, radius, spacingX, spacingY } from "@/constants/theme";
 import BackButton from "@/components/BackButton";
 import Typo from "@/components/Typo";
+import Input from "@/components/Input";
+import * as Icon from "phosphor-react-native";
+import { useRouter } from "expo-router";
+import Button from "@/components/Button";
+
 const RegisterPage = () => {
+  const nameRef = useRef("");
+  const emailRef = useRef("");
+  const passwordRef = useRef("");
+  const [isloading, setIsLoading] = useState(false);
+  const router = useRouter();
+
+  const handleSubmit = async () => {
+    if (!nameRef.current || !emailRef.current || !passwordRef.current) {
+      Alert.alert("Missing Information", "Please fill all the fields");
+    }
+    setIsLoading(true);
+    try {
+    } catch (error) {
+      console.log(error);
+    }
+    setIsLoading(false);
+  };
+
   return (
     <KeyboardAvoidingView
       style={{ flex: 1 }}
@@ -37,6 +62,43 @@ const RegisterPage = () => {
                 <Typo size={16} color={colors.neutral600}>
                   Fill the form below to create an account
                 </Typo>
+              </View>
+
+              <Input
+                placeholder="Enter your name"
+                onChangeText={(value: string) => (nameRef.current = value)}
+                icon={<Icon.UserIcon size={24} color={colors.neutral600} />}
+              />
+              <Input
+                placeholder="Enter your email"
+                onChangeText={(value: string) => (emailRef.current = value)}
+                icon={<Icon.AtIcon size={24} color={colors.neutral600} />}
+              />
+              <Input
+                placeholder="Enter your password"
+                onChangeText={(value: string) => (passwordRef.current = value)}
+                icon={<Icon.LockIcon size={24} color={colors.neutral600} />}
+              />
+              <View
+                style={{
+                  marginTop: spacingY._20,
+                }}
+              >
+                <Button loading={isloading} onPress={handleSubmit}>
+                  <Typo fontWeight={"bold"} size={18}>
+                    Register
+                  </Typo>
+                </Button>
+                <View style={styles.footer}>
+                  <Typo size={12} color={colors.neutral600}>
+                    Already have an account?
+                  </Typo>
+                  <Pressable onPress={() => router.push("/(auth)/login")}>
+                    <Typo size={12} fontWeight={"bold"} color={colors.primary}>
+                      Login
+                    </Typo>
+                  </Pressable>
+                </View>
               </View>
             </ScrollView>
           </View>
